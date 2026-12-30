@@ -1,23 +1,29 @@
 import os
 import django
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "erp_backend.settings")
-django.setup()
 
-from rest_framework.test import APIClient
+def main():
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "erp_backend.settings")
+    django.setup()
 
-client = APIClient()
+    from rest_framework.test import APIClient
 
-response = client.post('/api/token/', {
-    'username': 'admin123',
-    'password': 'admin123'
-}, format='json', SERVER_NAME='localhost')
+    client = APIClient()
 
-print(f"Status Code: {response.status_code}")
-if 'text/html' in response.headers.get('Content-Type', ''):
-    html = response.content.decode('utf-8')
-    for line in html.split('\n'):
-        if 'Exception Value' in line or 'Traceback' in line:
-            print(line.strip())
-else:
-    print(response.data)
+    response = client.post('/api/token/', {
+        'username': 'admin123',
+        'password': 'admin123'
+    }, format='json', SERVER_NAME='localhost')
+
+    print(f"Status Code: {response.status_code}")
+    if 'text/html' in response.headers.get('Content-Type', ''):
+        html = response.content.decode('utf-8')
+        for line in html.split('\n'):
+            if 'Exception Value' in line or 'Traceback' in line:
+                print(line.strip())
+    else:
+        print(response.data)
+
+
+if __name__ == '__main__':
+    main()

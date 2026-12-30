@@ -106,4 +106,4 @@ def get_latest_timetable_image(request):
     if latest_image:
         serializer = TimetableImageSerializer(latest_image, context={'request': request})
         return Response(serializer.data)
-    return Response({'detail': 'No timetable image found.'}, status=status.HTTP_404_NOT_FOUND)
+    return Response({'image': None, 'detail': 'No timetable image found.'}, status=status.HTTP_200_OK)

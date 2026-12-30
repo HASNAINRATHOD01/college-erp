@@ -1,6 +1,12 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import nodemailer from 'nodemailer'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const whatsappServicePath = path.join(__dirname, 'whatsappService.js');
 
 // Helper to parse POST request JSON body
 const getRequestBody = (req) => {
@@ -20,12 +26,6 @@ const getRequestBody = (req) => {
 };
 
 export default defineConfig(() => {
-  const smtpService = '';
-  const smtpHost = '';
-  const smtpPort = '';
-  const smtpUser = '';
-  const smtpPass = '';
-
   return {
     plugins: [
       react(),
@@ -33,8 +33,11 @@ export default defineConfig(() => {
         name: 'api-server',
         configureServer(server) {
           const initializeWhatsApp = async () => {
+            if (!fs.existsSync(whatsappServicePath)) {
+              return;
+            }
             try {
-              const { whatsappService } = await import('./whatsappService.js');
+              const { whatsappService } = await import(/* @vite-ignore */ whatsappServicePath);
               await whatsappService.initAll();
             } catch (err) {
               console.warn('[WhatsApp] Startup skipped or failed:', err?.message || err);
@@ -103,7 +106,10 @@ export default defineConfig(() => {
                 console.log(`[WhatsApp]   Message:       "${text.substring(0, 80)}..."`);
 
                 try {
-                  const { whatsappService } = await import('./whatsappService.js');
+                  if (!fs.existsSync(whatsappServicePath)) {
+                    throw new Error('WhatsApp service is not configured (frontend/whatsappService.js is missing).');
+                  }
+                  const { whatsappService } = await import(/* @vite-ignore */ whatsappServicePath);
                   const response = await whatsappService.sendMessage(to, text);
                   console.log(`[WhatsApp]   ✅ DELIVERED!`);
                   res.writeHead(200, { 'Content-Type': 'application/json' });

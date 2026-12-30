@@ -20,18 +20,18 @@ class ApiService {
     try {
       const response = await fetch(url, config);
 
-      // If unauthorized (401), clear tokens and reload
-      if (response.status === 401) {
+      // If unauthorized (401) on a protected endpoint, clear tokens and notify app
+      if (response.status === 401 && !endpoint.startsWith('/api/token/')) {
         localStorage.removeItem('cms_access_token');
         localStorage.removeItem('cms_refresh_token');
         localStorage.removeItem('cms_current_user');
+        window.dispatchEvent(new Event('auth:unauthorized'));
       }
 
       if (response.status === 204) {
         return { success: true };
       }
 
-      const contentType = response.headers.get('content-type') || '';
       const rawText = await response.text();
       let data = {};
 

@@ -114,7 +114,6 @@ export default function AdminDashboard({ user, onLogout }) {
   // AI Predictor State
   const [selectedPredictStudentId, setSelectedPredictStudentId] = useState('');
   const [predicting, setPredicting] = useState(false);
-  const [aiLoading, setAiLoading] = useState(false);
   
   // Student Details AI Prediction State
   const [studentAiPredictions, setStudentAiPredictions] = useState({});
@@ -374,9 +373,9 @@ export default function AdminDashboard({ user, onLogout }) {
     try {
       await ApiService.deleteFaculty(id);
       await loadData();
-      alert('Prediction logs cleared successfully');
+      showToast(`Faculty ${name || id} removed successfully`);
     } catch (err) {
-      alert(err.message || 'Error clearing logs');
+      showToast(err.message || 'Error removing faculty');
     }
   };
 

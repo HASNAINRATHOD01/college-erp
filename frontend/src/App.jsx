@@ -6,30 +6,25 @@ import FacultyDashboard from './FacultyDashboard'
 import StudentDashboard from './StudentDashboard'
 function App() {
   const [user, setUser] = useState(null)
-  const [studentNotices, setStudentNotices] = useState([]);
-
 
   useEffect(() => {
     const session = localStorage.getItem('cms_current_user')
-    if (session) {
+    const token = localStorage.getItem('cms_access_token')
+    if (session && token) {
       try {
         setUser(JSON.parse(session))
       } catch (e) {
         console.error('Error parsing session:', e)
+        localStorage.removeItem('cms_current_user')
       }
+    } else if (session) {
+      localStorage.removeItem('cms_current_user')
     }
-  }, [])
 
-  useEffect(() => {
-    if (user && user.role === 'student') {
-      const localNotices = localStorage.getItem('cms_student_notices');
-      const allNotices = localNotices ? JSON.parse(localNotices) : [];
-      const filtered = allNotices.filter(
-        n => n.studentId === 'all' || (user.username && String(n.studentId) === String(user.username))
-      );
-      setStudentNotices(filtered.reverse());
-    }
-  }, [user]);
+    const handleUnauthorized = () => setUser(null)
+    window.addEventListener('auth:unauthorized', handleUnauthorized)
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized)
+  }, [])
 
   const handleLogin = (sessionUser) => {
     setUser(sessionUser)
@@ -37,6 +32,8 @@ function App() {
 
   const handleLogout = () => {
     localStorage.removeItem('cms_current_user')
+    localStorage.removeItem('cms_access_token')
+    localStorage.removeItem('cms_refresh_token')
     setUser(null)
   }
 

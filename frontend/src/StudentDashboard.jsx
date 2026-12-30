@@ -80,19 +80,6 @@ const CampuzzLogo = ({ subtitle = "Student Portal", collapsed = false }) => (
   </div>
 );
 
-const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const TIME_SLOTS = [
-  '08:00-09:00',
-  '09:00-10:00',
-  '10:00-11:00',
-  '11:00-12:00',
-  '12:00-13:00',
-  '13:00-14:00',
-  '14:00-15:00',
-  '15:00-16:00',
-  '16:00-17:00'
-];
-
 export default function StudentDashboard({ user, onLogout }) {
   const [activeTab, setActiveTab] = useState('profile');
   const [collapsed, setCollapsed] = useState(false);
@@ -116,7 +103,7 @@ export default function StudentDashboard({ user, onLogout }) {
       if (active) {
         // Fetch actual attendance from backend to calculate percentage
         const studentAttendance = await ApiService.getAttendance({ student_id: active.id });
-        let attendancePct = 84; // Default/Fallback
+        let attendancePct = null;
         if (studentAttendance && studentAttendance.length > 0) {
           const present = studentAttendance.filter(r => r.status === 'present').length;
           attendancePct = Math.round((present / studentAttendance.length) * 100);
@@ -129,7 +116,7 @@ export default function StudentDashboard({ user, onLogout }) {
         const savedContactsStr = localStorage.getItem(`cms_student_contacts_${active.id}`) || localStorage.getItem(`cms_student_contacts_${active.username}`);
         let savedContacts = {};
         if (savedContactsStr) {
-          try { savedContacts = JSON.parse(savedContactsStr); } catch (e) {}
+          try { savedContacts = JSON.parse(savedContactsStr); } catch { /* ignore malformed saved contacts */ }
         }
 
         setCurrentStudent({
@@ -142,7 +129,7 @@ export default function StudentDashboard({ user, onLogout }) {
           motherName: savedContacts.motherName || 'Not Provided',
           guardianContact: savedContacts.guardianContact || '+91 94285 12345',
           cgpa: '7.2',
-          attendance: active.attendance_pct !== null ? active.attendance_pct : null,
+          attendance: active.attendance_pct != null ? active.attendance_pct : attendancePct,
           username: active.username,
           facultyNotes: comments || '',
           class: active.class_assigned || active.class || active.course || 'D1',

@@ -5,6 +5,7 @@ from .views import (
     upload_timetable_image,
     get_latest_timetable_image,
     serve_timetable_file,
+    delete_timetable_image,
 )
 
 # DefaultRouter auto-generates these URL patterns:
@@ -19,6 +20,7 @@ router.register('timetable', TimetableViewSet, basename='timetable')
 urlpatterns = [
     path('timetable/upload-image/', upload_timetable_image, name='upload_timetable_image'),
     path('timetable/latest-image/', get_latest_timetable_image, name='latest_timetable_image'),
+    path('timetable/delete-image/', delete_timetable_image, name='delete_timetable_image'),
     path('timetable/file/<int:pk>/<str:filename>', serve_timetable_file, name='serve_timetable_file'),
     path('', include(router.urls)),
 ]

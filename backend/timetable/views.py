@@ -170,3 +170,13 @@ def serve_timetable_file(request, pk, filename):
         return FileResponse(open(obj.image.path, 'rb'))
 
     raise Http404("Timetable file is no longer available. Please re-upload it.")
+
+
+@api_view(['DELETE'])
+@permission_classes([IsAdmin])
+def delete_timetable_image(request):
+    count, _ = TimetableImage.objects.all().delete()
+    return Response(
+        {'detail': 'Timetable deleted successfully.', 'deleted': count},
+        status=status.HTTP_200_OK,
+    )

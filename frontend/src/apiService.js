@@ -210,6 +210,12 @@ class ApiService {
     return this.request('/api/timetable/latest-image/');
   }
 
+  static async deleteTimetableImage() {
+    return this.request('/api/timetable/delete-image/', {
+      method: 'DELETE',
+    });
+  }
+
   static async createTimetableSlot(payload) {
     return this.request('/api/timetable/', {
       method: 'POST',

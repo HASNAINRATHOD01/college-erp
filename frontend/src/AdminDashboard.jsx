@@ -431,6 +431,22 @@ export default function AdminDashboard({ user, onLogout }) {
     }
   };
 
+  const handleDeleteTimetable = async () => {
+    if (!window.confirm('Are you sure you want to delete the current timetable? It will be removed for all students and faculty.')) {
+      return;
+    }
+    setTimetableLoading(true);
+    try {
+      await ApiService.deleteTimetableImage();
+      setTimetableImage(null);
+      showToast('Timetable deleted successfully.');
+    } catch (err) {
+      alert(err.message || 'Error deleting timetable');
+    } finally {
+      setTimetableLoading(false);
+    }
+  };
+
   const handleSendFacultyAnnouncement = async (e) => {
     e.preventDefault();
     if (!facultyAnnouncement.trim()) {
@@ -1441,7 +1457,7 @@ export default function AdminDashboard({ user, onLogout }) {
                 <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>Current Timetable</h3>
                 {timetableImage ? (
                   <div style={{ textAlign: 'center', border: '1px solid var(--border-gray)', padding: '10px', borderRadius: '8px', backgroundColor: '#f9fafb' }}>
-                    <div style={{ marginBottom: '10px', textAlign: 'right' }}>
+                    <div style={{ marginBottom: '10px', display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '10px' }}>
                       <a 
                         href={timetableImage} 
                         download="Weekly_Timetable" 
@@ -1451,6 +1467,14 @@ export default function AdminDashboard({ user, onLogout }) {
                       >
                         ⬇ Download Timetable
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleDeleteTimetable}
+                        disabled={timetableLoading}
+                        style={{ display: 'inline-block', padding: '8px 16px', backgroundColor: '#c0392b', color: 'white', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: 'bold', cursor: timetableLoading ? 'not-allowed' : 'pointer', opacity: timetableLoading ? 0.7 : 1 }}
+                      >
+                        {timetableLoading ? 'Deleting...' : 'Delete Timetable'}
+                      </button>
                     </div>
                     {timetableImage.toLowerCase().endsWith('.pdf') ? (
                       <object data={timetableImage} type="application/pdf" width="100%" height="700px">

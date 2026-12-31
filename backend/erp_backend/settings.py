@@ -25,11 +25,11 @@ DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 # Set ALLOWED_HOSTS as a comma-separated env var in production, e.g.:
 # ALLOWED_HOSTS=your-app.onrender.com,yourdomain.com
-ALLOWED_HOSTS = (
-    os.environ.get('ALLOWED_HOSTS', '').split(',')
-    if os.environ.get('ALLOWED_HOSTS')
-    else []
-)
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -60,6 +60,7 @@ AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -135,6 +136,15 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
 # Media files (uploads)
 
 MEDIA_URL = '/media/'
@@ -170,8 +180,19 @@ SIMPLE_JWT = {
 # Locally (no env var set), falls back to allowing all origins for convenience.
 
 if os.environ.get('CORS_ALLOWED_ORIGINS'):
-    CORS_ALLOWED_ORIGINS = os.environ.get('CORS_ALLOWED_ORIGINS').split(',')
+    CORS_ALLOWED_ORIGINS = [
+        origin.strip()
+        for origin in os.environ.get('CORS_ALLOWED_ORIGINS').split(',')
+        if origin.strip()
+    ]
 else:
     CORS_ALLOW_ALL_ORIGINS = True
+
+if os.environ.get('CSRF_TRUSTED_ORIGINS'):
+    CSRF_TRUSTED_ORIGINS = [
+        origin.strip()
+        for origin in os.environ.get('CSRF_TRUSTED_ORIGINS').split(',')
+        if origin.strip()
+    ]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

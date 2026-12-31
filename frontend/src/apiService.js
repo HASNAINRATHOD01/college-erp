@@ -1,4 +1,4 @@
-const BASE_URL = ''; // Relative path, Vite proxy forwards to Django server (localhost:8000)
+const BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, ''); // Empty locally (Vite proxy); set VITE_API_URL in production
 
 class ApiService {
   static getHeaders() {
@@ -58,7 +58,11 @@ class ApiService {
     } catch (error) {
       console.error(`API Error on ${endpoint}:`, error);
       if (error instanceof TypeError && error.message.includes('fetch')) {
-        throw new Error('Unable to connect to the backend server. Please ensure Django is running on http://127.0.0.1:8000');
+        throw new Error(
+          BASE_URL
+            ? `Unable to connect to the backend server at ${BASE_URL}. Please try again in a moment.`
+            : 'Unable to connect to the backend server. Please ensure Django is running on http://127.0.0.1:8000'
+        );
       }
       throw error;
     }
@@ -142,7 +146,7 @@ class ApiService {
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    const response = await fetch('/api/attendance/bulk-upload/', {
+    const response = await fetch(`${BASE_URL}/api/attendance/bulk-upload/`, {
       method: 'POST',
       headers,
       body: formData
@@ -166,7 +170,7 @@ class ApiService {
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    const response = await fetch('/api/timetable/upload-image/', {
+    const response = await fetch(`${BASE_URL}/api/timetable/upload-image/`, {
       method: 'POST',
       headers,
       body: formData

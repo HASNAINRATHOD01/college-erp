@@ -3,6 +3,7 @@ import './StudentDashboard.css';
 import GrowingPlant from './GrowingPlant';
 import ApiService from './apiService';
 import WordSearchGame from './WordSearchGame';
+import ChangePasswordForm from './ChangePasswordForm';
 
 // SVG Icons for clean, zero-dependency deployment
 const ProfileIcon = () => (
@@ -467,6 +468,14 @@ export default function StudentDashboard({ user, onLogout }) {
                 <div className="std-detail-row">
                   <span className="std-detail-label">Current CGPA Score</span>
                   <span className="std-detail-value" style={{ color: 'var(--std-primary)' }}>8.92 / 10.0</span>
+                </div>
+
+                <div style={{ marginTop: '24px', paddingTop: '20px', borderTop: '1px solid var(--std-border)' }}>
+                  <ChangePasswordForm
+                    theme="dark"
+                    accentColor="#0284c7"
+                    onSuccess={() => showToast('Password updated successfully.')}
+                  />
                 </div>
               </div>
 

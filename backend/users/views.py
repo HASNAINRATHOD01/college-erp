@@ -9,6 +9,7 @@ from .permissions import IsAdmin
 from .serializers import (
     AdminUserCreateSerializer,
     AdminUserUpdateSerializer,
+    ChangePasswordSerializer,
     CustomTokenObtainPairSerializer,
     UserSerializer,
 )
@@ -52,3 +53,19 @@ class UserViewSet(
     def me(self, request):
         serializer = UserSerializer(request.user)
         return Response(serializer.data)
+
+    @action(
+        detail=False,
+        methods=['post'],
+        permission_classes=[IsAuthenticated],
+        url_path='change-password',
+    )
+    def change_password(self, request):
+        serializer = ChangePasswordSerializer(
+            data=request.data,
+            context={'request': request},
+        )
+        serializer.is_valid(raise_exception=True)
+        request.user.set_password(serializer.validated_data['new_password'])
+        request.user.save(update_fields=['password'])
+        return Response({'detail': 'Password changed successfully.'})

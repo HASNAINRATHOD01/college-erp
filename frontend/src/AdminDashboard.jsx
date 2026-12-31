@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './AdminDashboard.css';
 import GrowingPlant from './GrowingPlant';
 import ApiService from './apiService';
+import ChangePasswordForm from './ChangePasswordForm';
 
 // SVG Icons as inline functional components for cleanliness
 const TaskIcon = () => (
@@ -739,6 +740,17 @@ export default function AdminDashboard({ user, onLogout }) {
             </div>
             <span className="nav-label">Timetable</span>
           </button>
+
+          <button
+            className={`nav-item ${activeTab === 'security' ? 'active' : ''}`}
+            onClick={() => setActiveTab('security')}
+            title="Change Password"
+          >
+            <div className="nav-icon" style={{ backgroundColor: activeTab === 'security' ? 'var(--teal)' : 'rgba(255,255,255,0.1)' }}>
+              🔒
+            </div>
+            <span className="nav-label">Password</span>
+          </button>
         </nav>
 
         {/* Growing plant at bottom of admin sidebar */}
@@ -769,6 +781,7 @@ export default function AdminDashboard({ user, onLogout }) {
               {activeTab === 'students' && 'Student Performance & Profiles'}
               {activeTab === 'ai-predictor' && 'AI Performance Risk Analysis'}
               {activeTab === 'timetable' && 'Weekly Timetable Management'}
+              {activeTab === 'security' && 'Account Security & Password'}
             </h1>
           </div>
           <div className="header-date">
@@ -1493,6 +1506,25 @@ export default function AdminDashboard({ user, onLogout }) {
                     <p style={{ margin: 0, fontSize: '15px' }}>No timetable uploaded yet.</p>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* ============================================================ */}
+          {/* SECURITY / CHANGE PASSWORD TAB */}
+          {/* ============================================================ */}
+          {activeTab === 'security' && (
+            <div className="tasks-view-grid animate-fade-in">
+              <div className="faculty-main-card">
+                <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '6px' }}>Admin Account Password</h3>
+                <p className="card-desc" style={{ marginBottom: '20px' }}>
+                  Update your password for account <strong>{user?.username || 'admin'}</strong>.
+                </p>
+                <ChangePasswordForm
+                  theme="light"
+                  accentColor="#2F4156"
+                  onSuccess={() => showToast('Admin password updated successfully.')}
+                />
               </div>
             </div>
           )}

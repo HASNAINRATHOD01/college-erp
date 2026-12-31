@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './FacultyDashboard.css';
 import GrowingPlant from './GrowingPlant';
 import ApiService from './apiService';
+import ChangePasswordForm from './ChangePasswordForm';
 
 // Inline SVG Icons for clean, zero-dependency deployment
 const AttendanceIcon = () => (
@@ -1609,6 +1610,14 @@ export default function FacultyDashboard({ user, onLogout }) {
                   <span className="detail-lbl">Department</span>
                   <span className="detail-val">{activeFacultyProfile.dept}</span>
                 </div>
+              </div>
+
+              <div style={{ width: '100%', marginTop: '24px', paddingTop: '20px', borderTop: '1px solid #1f2937' }}>
+                <ChangePasswordForm
+                  theme="dark"
+                  accentColor="#14b8a6"
+                  onSuccess={() => showToast('Password updated successfully.')}
+                />
               </div>
             </div>
           </div>

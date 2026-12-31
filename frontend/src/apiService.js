@@ -91,6 +91,17 @@ class ApiService {
     return this.request('/api/users/me/');
   }
 
+  static async changePassword(currentPassword, newPassword, confirmPassword) {
+    return this.request('/api/users/change-password/', {
+      method: 'POST',
+      body: JSON.stringify({
+        current_password: currentPassword,
+        new_password: newPassword,
+        confirm_password: confirmPassword,
+      }),
+    });
+  }
+
   // Students endpoints
   static async getStudents() {
     return this.request('/api/students/');

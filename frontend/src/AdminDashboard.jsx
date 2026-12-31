@@ -1374,12 +1374,12 @@ export default function AdminDashboard({ user, onLogout }) {
           {/* ============================================================ */}
           {activeTab === 'timetable' && (
             <div className="std-dashboard-section animate-fade-in">
-              <div className="std-card" style={{ marginBottom: '24px' }}>
-                <h3 style={{ fontSize: '18px', color: 'var(--std-text-primary)', marginBottom: '16px' }}>Upload Weekly Timetable</h3>
-                <p style={{ color: 'var(--std-text-secondary)', marginBottom: '20px', fontSize: '14px' }}>
-                  Upload a photo or PDF of the latest weekly timetable. This will be visible to all students and faculty on their dashboards.
+              <div className="faculty-main-card" style={{ marginBottom: '24px' }}>
+                <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '12px' }}>Upload Weekly Timetable</h3>
+                <p style={{ color: 'var(--dark-gray)', marginBottom: '20px', fontSize: '14px' }}>
+                  Upload a photo or PDF of the latest weekly timetable (max 10 MB). This will be visible to all students and faculty on their dashboards.
                 </p>
-                <form onSubmit={handleUploadTimetable} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <form onSubmit={handleUploadTimetable} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
                   <input 
                     type="file" 
                     name="timetableFile" 
@@ -1387,9 +1387,10 @@ export default function AdminDashboard({ user, onLogout }) {
                     required 
                     style={{ 
                       padding: '10px', 
-                      border: '1px solid var(--std-border)', 
+                      border: '1px solid var(--skyblue)', 
                       borderRadius: '8px',
-                      flex: 1
+                      flex: '1 1 220px',
+                      minWidth: 0
                     }}
                   />
                   <button 
@@ -1402,17 +1403,17 @@ export default function AdminDashboard({ user, onLogout }) {
                 </form>
               </div>
 
-              <div className="std-card">
-                <h3 style={{ fontSize: '18px', color: 'var(--std-text-primary)', marginBottom: '16px' }}>Current Timetable</h3>
+              <div className="faculty-main-card">
+                <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>Current Timetable</h3>
                 {timetableImage ? (
-                  <div style={{ textAlign: 'center', border: '1px solid var(--std-border)', padding: '10px', borderRadius: '8px', backgroundColor: '#f9fafb' }}>
+                  <div style={{ textAlign: 'center', border: '1px solid var(--border-gray)', padding: '10px', borderRadius: '8px', backgroundColor: '#f9fafb' }}>
                     <div style={{ marginBottom: '10px', textAlign: 'right' }}>
                       <a 
                         href={timetableImage} 
                         download="Weekly_Timetable" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        style={{ display: 'inline-block', padding: '8px 16px', backgroundColor: 'var(--std-primary)', color: 'white', textDecoration: 'none', borderRadius: '4px', fontSize: '14px', fontWeight: 'bold' }}
+                        style={{ display: 'inline-block', padding: '8px 16px', backgroundColor: 'var(--navy)', color: 'white', textDecoration: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: 'bold' }}
                       >
                         ⬇ Download Timetable
                       </a>
@@ -1430,7 +1431,7 @@ export default function AdminDashboard({ user, onLogout }) {
                     )}
                   </div>
                 ) : (
-                  <div style={{ textAlign: 'center', padding: '40px', color: 'var(--std-text-secondary)', border: '1px dashed var(--std-border)', borderRadius: '8px' }}>
+                  <div style={{ textAlign: 'center', padding: '40px', color: 'var(--dark-gray)', border: '1px dashed var(--skyblue)', borderRadius: '8px' }}>
                     <p style={{ margin: 0, fontSize: '15px' }}>No timetable uploaded yet.</p>
                   </div>
                 )}

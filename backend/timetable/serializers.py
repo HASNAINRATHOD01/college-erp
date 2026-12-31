@@ -1,3 +1,5 @@
+import os
+from django.urls import reverse
 from rest_framework import serializers
 from .models import Timetable, TimetableImage
 
@@ -38,7 +40,19 @@ class TimetableSerializer(serializers.ModelSerializer):
         ]
 
 class TimetableImageSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
     class Meta:
         model = TimetableImage
         fields = ['id', 'image', 'uploaded_at', 'uploaded_by']
         read_only_fields = ['uploaded_at', 'uploaded_by']
+
+    def get_image(self, obj):
+        request = self.context.get('request')
+        if obj.file_data:
+            filename = os.path.basename(obj.original_filename or 'timetable')
+            url = reverse('serve_timetable_file', kwargs={'pk': obj.pk, 'filename': filename})
+            return request.build_absolute_uri(url) if request else url
+        if obj.image:
+            return request.build_absolute_uri(obj.image.url) if request else obj.image.url
+        return None

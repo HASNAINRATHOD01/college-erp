@@ -100,7 +100,10 @@ class Timetable(models.Model):
         )
 
 class TimetableImage(models.Model):
-    image = models.FileField(upload_to='timetables/')
+    image = models.FileField(upload_to='timetables/', blank=True, null=True)
+    file_data = models.BinaryField(blank=True, null=True, editable=False)
+    content_type = models.CharField(max_length=100, blank=True, default='')
+    original_filename = models.CharField(max_length=255, blank=True, default='')
     uploaded_at = models.DateTimeField(auto_now_add=True)
     uploaded_by = models.ForeignKey(
         'users.User', 

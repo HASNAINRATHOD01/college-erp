@@ -140,6 +140,38 @@ class ApiService {
     });
   }
 
+  static async parseUploadResponse(response, fallbackMessage) {
+    if (response.status === 401) {
+      localStorage.removeItem('cms_access_token');
+      localStorage.removeItem('cms_refresh_token');
+      localStorage.removeItem('cms_current_user');
+      window.dispatchEvent(new Event('auth:unauthorized'));
+    }
+
+    const rawText = await response.text();
+    let data = {};
+    if (rawText) {
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = { message: rawText };
+      }
+    }
+
+    if (!response.ok) {
+      let errorMsg = data.detail || data.message || data.error;
+      if (!errorMsg && typeof data === 'object' && data !== null) {
+        const formatted = Object.entries(data)
+          .map(([field, errs]) => `${field}: ${Array.isArray(errs) ? errs.join(', ') : errs}`)
+          .join(' | ');
+        if (formatted) errorMsg = formatted;
+      }
+      throw new Error(errorMsg || response.statusText || fallbackMessage);
+    }
+
+    return data;
+  }
+
   static async uploadAttendanceCSV(formData) {
     const token = localStorage.getItem('cms_access_token');
     const headers = {};
@@ -151,11 +183,7 @@ class ApiService {
       headers,
       body: formData
     });
-    if (!response.ok) {
-      const data = await response.json();
-      throw new Error(data.detail || data.message || 'CSV upload failed');
-    }
-    return response.json();
+    return this.parseUploadResponse(response, 'CSV upload failed');
   }
 
   // Timetable endpoints
@@ -175,11 +203,7 @@ class ApiService {
       headers,
       body: formData
     });
-    if (!response.ok) {
-      const data = await response.json();
-      throw new Error(data.detail || data.message || 'Image upload failed');
-    }
-    return response.json();
+    return this.parseUploadResponse(response, 'Image upload failed');
   }
 
   static async getLatestTimetableImage() {

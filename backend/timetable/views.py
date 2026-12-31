@@ -1,3 +1,6 @@
+import mimetypes
+import os
+from django.http import FileResponse, Http404, HttpResponse
 from rest_framework import viewsets, permissions
 from users.permissions import IsAdmin
 from .serializers import TimetableSerializer, TimetableImageSerializer
@@ -89,15 +92,43 @@ class TimetableViewSet(viewsets.ModelViewSet):
 
         return queryset
 
+MAX_TIMETABLE_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
+
+
 @api_view(['POST'])
 @permission_classes([IsAdmin])
 @parser_classes([MultiPartParser, FormParser])
 def upload_timetable_image(request):
-    serializer = TimetableImageSerializer(data=request.data, context={'request': request})
-    if serializer.is_valid():
-        serializer.save(uploaded_by=request.user)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    uploaded = request.FILES.get('image')
+    if not uploaded:
+        return Response(
+            {'detail': 'No file received. Please select an image or PDF file.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if uploaded.size > MAX_TIMETABLE_FILE_SIZE:
+        return Response(
+            {'detail': 'File is too large. Maximum allowed size is 10 MB.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    filename = os.path.basename(uploaded.name or 'timetable').replace(' ', '_')
+    content_type = (
+        uploaded.content_type
+        or mimetypes.guess_type(filename)[0]
+        or 'application/octet-stream'
+    )
+    raw_bytes = uploaded.read()
+
+    # Store directly in DB so uploads persist across Render restarts/redeploys.
+    timetable_obj = TimetableImage.objects.create(
+        file_data=raw_bytes,
+        content_type=content_type,
+        original_filename=filename,
+        uploaded_by=request.user,
+    )
+    serializer = TimetableImageSerializer(timetable_obj, context={'request': request})
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
+
 
 @api_view(['GET'])
 @permission_classes([permissions.IsAuthenticated])
@@ -107,3 +138,29 @@ def get_latest_timetable_image(request):
         serializer = TimetableImageSerializer(latest_image, context={'request': request})
         return Response(serializer.data)
     return Response({'image': None, 'detail': 'No timetable image found.'}, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def serve_timetable_file(request, pk, filename):
+    try:
+        obj = TimetableImage.objects.get(pk=pk)
+    except TimetableImage.DoesNotExist:
+        raise Http404("Timetable not found.")
+
+    if obj.file_data:
+        safe_name = os.path.basename(obj.original_filename or filename)
+        content_type = (
+            obj.content_type
+            or mimetypes.guess_type(safe_name)[0]
+            or 'application/octet-stream'
+        )
+        response = HttpResponse(bytes(obj.file_data), content_type=content_type)
+        response['Content-Disposition'] = f'inline; filename="{safe_name}"'
+        response['Cache-Control'] = 'public, max-age=3600'
+        return response
+
+    if obj.image and os.path.exists(obj.image.path):
+        return FileResponse(open(obj.image.path, 'rb'))
+
+    raise Http404("Timetable file is no longer available. Please re-upload it.")

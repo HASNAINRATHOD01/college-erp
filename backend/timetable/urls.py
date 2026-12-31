@@ -1,6 +1,11 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import TimetableViewSet, upload_timetable_image, get_latest_timetable_image
+from .views import (
+    TimetableViewSet,
+    upload_timetable_image,
+    get_latest_timetable_image,
+    serve_timetable_file,
+)
 
 # DefaultRouter auto-generates these URL patterns:
 #
@@ -14,5 +19,6 @@ router.register('timetable', TimetableViewSet, basename='timetable')
 urlpatterns = [
     path('timetable/upload-image/', upload_timetable_image, name='upload_timetable_image'),
     path('timetable/latest-image/', get_latest_timetable_image, name='latest_timetable_image'),
+    path('timetable/file/<int:pk>/<str:filename>', serve_timetable_file, name='serve_timetable_file'),
     path('', include(router.urls)),
 ]

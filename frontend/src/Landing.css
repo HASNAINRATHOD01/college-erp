@@ -383,15 +383,67 @@ body {
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 40px 24px;
+    padding: 24px 16px 36px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    gap: 28px;
+  }
+
+  .login-card {
+    order: -1;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  .hero-info {
+    height: auto;
+    padding: 0;
+  }
+
+  .hero-info > div:first-child {
+    justify-content: flex-start;
   }
 
   .hero-info h1 {
     font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .hero-copy {
+    margin-bottom: 24px;
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .hero-footer {
+    width: 100%;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .hero-footer .footer-top,
+  .hero-footer .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .navbar {
-    padding: 16px 24px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-body {
+    padding: 28px 20px 24px;
+  }
+
+  .hero-info h1 {
+    font-size: 28px;
+  }
+
+  .login-form input {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
   }
 }
 

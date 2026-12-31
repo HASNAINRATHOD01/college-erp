@@ -723,3 +723,175 @@
   gap: 12px;
   margin-top: 14px;
 }
+
+/* ============================================================ */
+/* MOBILE RESPONSIVENESS */
+/* ============================================================ */
+@supports (height: 100dvh) {
+  .student-container {
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-container {
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .student-sidebar,
+  .student-sidebar.collapsed {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 10px 12px 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--std-border);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .std-sidebar-collapse-toggle,
+  .student-sidebar .growing-plant-wrapper,
+  .student-sidebar .std-profile-details {
+    display: none !important;
+  }
+
+  .std-sidebar-brand {
+    margin-bottom: 0;
+    padding: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .std-brand-name {
+    font-size: 14px;
+  }
+
+  .std-profile-badge,
+  .student-sidebar.collapsed .std-profile-badge {
+    width: auto;
+    margin-bottom: 0;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .std-avatar-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .std-sidebar-logout,
+  .student-sidebar.collapsed .std-sidebar-logout {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .std-sidebar-nav {
+    order: 3;
+    width: 100%;
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .std-sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .std-nav-item,
+  .student-sidebar.collapsed .std-nav-item {
+    width: auto;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    gap: 6px;
+    font-size: 12px;
+    justify-content: center;
+  }
+
+  .student-main {
+    min-height: 0;
+    flex: 1;
+    padding: 16px 12px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .std-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .std-header-info h1 {
+    font-size: 20px;
+  }
+
+  .std-header-date {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .std-card {
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .std-detail-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .marks-table th,
+  .marks-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .assignment-header,
+  .assignment-footer-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bookshelf {
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .shelf-row {
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .fac-links-row {
+    grid-template-columns: 1fr;
+  }
+
+  .std-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 16px;
+  }
+}

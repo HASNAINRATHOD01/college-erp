@@ -1594,3 +1594,267 @@ button.fac-profile-badge:hover {
   scrollbar-color: #1f2937 #0b0f19;
 }
 
+/* ============================================================ */
+/* MOBILE & TABLET RESPONSIVENESS */
+/* ============================================================ */
+@supports (height: 100dvh) {
+  .faculty-container {
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 1024px) {
+  .assignment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-sync-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sync-terminal {
+    grid-column: auto;
+  }
+
+  .fac-student-split {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .faculty-container {
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .faculty-sidebar,
+  .faculty-sidebar.collapsed {
+    width: 100%;
+    height: auto;
+    padding: 10px 12px 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--fac-cardborder);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-collapse-toggle,
+  .faculty-sidebar .growing-plant-wrapper,
+  .faculty-sidebar .fac-profile-details {
+    display: none !important;
+  }
+
+  .fac-sidebar-brand,
+  .faculty-sidebar.collapsed .fac-sidebar-brand {
+    margin-bottom: 0;
+    flex: 1;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .fac-brand-name,
+  .faculty-sidebar.collapsed .fac-brand-name {
+    opacity: 1;
+    pointer-events: auto;
+    width: auto;
+    font-size: 14px;
+  }
+
+  .fac-brand-mark,
+  .faculty-sidebar.collapsed .fac-brand-mark {
+    font-size: 15px;
+    padding: 3px 8px;
+  }
+
+  .fac-profile-badge,
+  button.fac-profile-badge,
+  .faculty-sidebar.collapsed .fac-profile-badge {
+    width: auto;
+    margin-bottom: 0;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .fac-avatar-circle,
+  .faculty-sidebar.collapsed .fac-avatar-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .fac-sidebar-logout,
+  .faculty-sidebar.collapsed .fac-sidebar-logout {
+    width: auto;
+    margin-top: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .fac-sidebar-logout span,
+  .faculty-sidebar.collapsed .fac-sidebar-logout span {
+    display: inline;
+  }
+
+  .fac-sidebar-nav {
+    order: 3;
+    width: 100%;
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .fac-sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fac-nav-item,
+  .faculty-sidebar.collapsed .fac-nav-item {
+    width: auto;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    gap: 6px;
+    font-size: 12px;
+    justify-content: center;
+  }
+
+  .fac-nav-label,
+  .faculty-sidebar.collapsed .fac-nav-label {
+    opacity: 1;
+    width: auto;
+    pointer-events: auto;
+  }
+
+  .faculty-main {
+    min-height: 0;
+    flex: 1;
+  }
+
+  .fac-header {
+    height: auto;
+    min-height: 58px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fac-header h1 {
+    font-size: 19px;
+  }
+
+  .fac-header-date {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .fac-viewport {
+    padding: 14px 12px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fac-card {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .fac-select,
+  .fac-input,
+  .fac-textarea {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  }
+
+  .fac-student-split,
+  .fac-student-details-grid,
+  .assignment-grid,
+  .cloud-sync-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .fac-student-list {
+    max-height: 260px;
+  }
+
+  .fac-student-details-header,
+  .fac-student-details-grid {
+    padding: 16px;
+  }
+
+  .checklist-item,
+  .cloud-file-row,
+  .assignment-item {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .assignment-item-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fac-info-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .fac-table th,
+  .fac-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .bookshelf {
+    padding: 14px;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .bookpad-modal {
+    width: 95vw;
+    max-width: 95vw;
+    height: auto;
+    max-height: 90dvh;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .bookpad-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--fac-cardborder);
+    padding: 20px 16px;
+  }
+
+  .bookpad-header,
+  .bookpad-body {
+    padding: 16px;
+  }
+
+  .oauth-modal {
+    width: 92vw;
+    max-width: 420px;
+    padding: 20px;
+  }
+
+  .fac-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 16px;
+  }
+}
+

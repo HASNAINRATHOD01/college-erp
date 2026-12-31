@@ -117,7 +117,13 @@ def upload_timetable_image(request):
         or mimetypes.guess_type(filename)[0]
         or 'application/octet-stream'
     )
+    uploaded.seek(0)
     raw_bytes = uploaded.read()
+    if not raw_bytes:
+        return Response(
+            {'detail': 'The selected file is empty (0 bytes). Please choose a valid image or PDF file.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
     # Store directly in DB so uploads persist across Render restarts/redeploys.
     timetable_obj = TimetableImage.objects.create(

@@ -137,6 +137,7 @@ export default function AdminDashboard({ user, onLogout }) {
   // --- Timetable State ---
   const [timetableImage, setTimetableImage] = useState(null);
   const [timetableLoading, setTimetableLoading] = useState(false);
+  const [selectedTimetableMeta, setSelectedTimetableMeta] = useState(null);
   const [predictionResult, setPredictionResult] = useState(null);
   const [predictionHistory, setPredictionHistory] = useState([]);
 
@@ -379,6 +380,15 @@ export default function AdminDashboard({ user, onLogout }) {
     }
   };
 
+  const handleTimetableFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setSelectedTimetableMeta(null);
+      return;
+    }
+    setSelectedTimetableMeta({ name: file.name, size: file.size, type: file.type });
+  };
+
   const handleUploadTimetable = async (e) => {
     e.preventDefault();
     const file = e.target.timetableFile.files[0];
@@ -386,14 +396,32 @@ export default function AdminDashboard({ user, onLogout }) {
       alert('Please select a file first.');
       return;
     }
-    
-    const formData = new FormData();
-    formData.append('image', file);
-    
+
     setTimetableLoading(true);
     try {
+      // Read bytes into memory first so mobile/cloud URIs always send a complete payload.
+      const buffer = await file.arrayBuffer();
+      if (!buffer || buffer.byteLength === 0) {
+        alert(`"${file.name}" is empty (0 bytes) on your device. Please check that the file is fully downloaded (not 0 KB) and try again.`);
+        return;
+      }
+      if (buffer.byteLength > 10 * 1024 * 1024) {
+        alert(`"${file.name}" is ${(buffer.byteLength / (1024 * 1024)).toFixed(1)} MB. Maximum allowed size is 10 MB.`);
+        return;
+      }
+
+      const safeFile = new File([buffer], file.name, {
+        type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream'),
+      });
+      const formData = new FormData();
+      formData.append('image', safeFile);
+
       const response = await ApiService.uploadTimetableImage(formData);
+      if (!response?.image) {
+        throw new Error('Upload succeeded but server did not return a preview URL. Please refresh and try again.');
+      }
       setTimetableImage(response.image);
+      setSelectedTimetableMeta(null);
       alert('Timetable uploaded successfully!');
       e.target.reset();
     } catch (err) {
@@ -1384,6 +1412,7 @@ export default function AdminDashboard({ user, onLogout }) {
                     type="file" 
                     name="timetableFile" 
                     accept="image/*,.pdf" 
+                    onChange={handleTimetableFileChange}
                     required 
                     style={{ 
                       padding: '10px', 
@@ -1401,6 +1430,11 @@ export default function AdminDashboard({ user, onLogout }) {
                     {timetableLoading ? 'Uploading...' : 'Upload Timetable'}
                   </button>
                 </form>
+                {selectedTimetableMeta && (
+                  <p style={{ marginTop: '10px', fontSize: '13px', color: selectedTimetableMeta.size === 0 ? '#c0392b' : 'var(--dark-gray)' }}>
+                    Selected: <strong>{selectedTimetableMeta.name}</strong> ({selectedTimetableMeta.size === 0 ? '0 bytes — empty/unreadable file!' : `${(selectedTimetableMeta.size / 1024).toFixed(1)} KB`})
+                  </p>
+                )}
               </div>
 
               <div className="faculty-main-card">
